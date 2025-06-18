@@ -12,6 +12,9 @@
 - Replaces `dps` and `dpsa` aliases (from the `docker` plugin) with colored versions.
 - Falls back gracefully if `awk` is not installed.
 
+![image](https://github.com/user-attachments/assets/55a170e8-93a1-4e00-844d-f5971763fa4e)
+
+
 ## Installation
 
 ### Oh My Zsh
