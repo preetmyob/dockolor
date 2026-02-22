@@ -7,7 +7,7 @@ dockolor_has_awk() {
 }
 
 dockolor_colorize() {
-docker ps "$@" | awk '
+command docker ps "$@" | awk '
   BEGIN {
     RED = "\033[0;31m"
     GREEN = "\033[0;32m"
@@ -68,4 +68,17 @@ dps() {
 
 dpsa() {
   dockolor_dps -a "$@"
+}
+
+# intercept docker command to colorize ps output
+docker() {
+  if [[ "$1" == "ps" ]]; then
+    shift
+    dockolor_dps "$@"
+  elif [[ "$1" == "container" && "$2" == "ps" ]]; then
+    shift 2
+    dockolor_dps "$@"
+  else
+    command docker "$@"
+  fi
 }

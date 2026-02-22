@@ -41,14 +41,8 @@ source ~/.zshrc
 
 - Copy or clone the `dockolor.plugin.zsh` file
 - Source it in your `.zshrc` or `.bashrc`
-- Use the `dockolor` command in place of the `docker ps` command
-- You can also add an alias, something like:
-
-```
-myalias() {
-  dockolor "$@"
-}
-```
+- The plugin automatically intercepts `docker ps` and `docker container ps` commands to colorize output
+- All other docker commands pass through to the docker executable unchanged
 
 Reload your shell:
 
@@ -58,6 +52,9 @@ source ~/.zshrc
 
 ## Usage
 
-- `dockolor` — Same as `docker ps`, but colorized.
+- `docker ps` — Automatically colorized via the intercepted docker function.
+- `docker container ps` — Also colorized.
+- `docker <any other command>` — Passed through to docker unchanged.
+- `dockolor` — Direct call, same as `docker ps`, but colorized.
 - `dps` — Replaced with `dockolor_dps`, same as `dockolor` or `docker ps`.
 - `dpsa` — Replaced with `dockolor_dps -a`, same as `dockolor -a` or `docker ps -a`.
